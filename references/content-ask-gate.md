@@ -1,0 +1,87 @@
+# Content ask-gate
+
+A skill should make you think, not make you obey. This is the ask-gate of arx-unslop: when the user does not know what a section should hold or what to call its content, the skill stops and asks — with real recommendations, not with a guess. Then it collects the real content for the pick.
+
+## When it triggers
+
+- The user says they don't know what goes in a section, what a section should be called, or what content belongs where. The typical case is a vibe coder staring at an empty section: they know the product, but not the words or the pieces for that part of the page.
+- The agent itself cannot infer a section's content from the insight or the existing screen, and any content it wrote would be invented.
+- A section's content was decided earlier but the user now hesitates ("is this the right thing to put here?").
+
+It does **not** trigger when the user already knows the content, or when the content is copied from the product itself (its real features, prices, names, data). Known content is built, not asked about.
+
+## The source: component.gallery first
+
+The first place to look is **component.gallery** — https://component.gallery/ — a free repository of interface components collected from real design systems. No account, no MCP, no credits: the agent reads it with the browser or a fetch, read-only, and sends it nothing about the product.
+
+Why this source first: a component page shows the same pattern as many different design systems ship it, with the names each system gives it. That is what an unsure user needs to name a section — not one opinion, but the real range of what the thing is called and how it is built.
+
+**What a component page yields:**
+
+- the component's shape: its structure and its parts;
+- its naming variants: the names different design systems give it (an accordion is also called Collapse, Disclosure, Expander…);
+- examples from design systems: how those systems ship it, with its markup and usage guidelines.
+
+**What it does not yield:** the product's own content. The page says what an accordion is and when to use one. It does not say which questions this product's customers ask. That content comes from the product or from the user (see "Then collect the real content").
+
+How to use it:
+
+1. **Look up the component index, then map.** Open the site's component index and find the one or two components whose pattern fits the section. Do not map from memory and do not assume a component exists. Examples verified on the live index:
+   - a list of questions fits **Accordion**;
+   - customer words fit **Quote**;
+   - a set of choices fits **Tabs**;
+   - a long list fits **Pagination**;
+   - a gallery of pictures fits **Carousel**.
+
+   Anything else is a lookup, not a given. A pricing section, for example: check the index for a pricing-table component before naming one. If there is none, say so and look for the closest pattern (a table, a set of cards) or use the fallback source below. If the mapping is unclear, say so and ask the user which component the section feels like.
+2. **Fetch the component page** at `https://component.gallery/components/<slug>`, with the slug taken from the index, never guessed (verified live: `/components/accordion`). Read the pattern: its structure, its naming variants, and how the design systems shown there build it.
+3. **Present 3 to 5 recommendations**, numbered, one line each: what the component is called, how it is built, and when it is the right choice. Shortlist them for this product's insight first. Present them in the user's language, keeping the component's name in English beside the explanation so the user can find it on the site. You may add what this product could put inside each one — a bakery's accordion could hold delivery questions — but label that as your own suggestion, not as something the site says.
+4. **Always offer "choose your own".** The user may name the content themselves, mix two patterns, or describe something else entirely. That answer counts as much as any recommendation.
+5. **Record the pick as the section's content spec** before building: the name, the kind of content it holds, the pattern it follows, who made the pick, and where the recommendation came from. The rebuild (workflow step 6) follows that spec.
+
+## Then collect the real content
+
+A pick decides the kind of content, not the content. "FAQ" is not the questions, and "customer quotes" is not the quotes. After the pick, get the real thing, in this order:
+
+1. **From the product:** the existing screen, the codebase, the user's own material.
+2. **From the user:** ask for it. This is a second question about the same section, and it is not a repeat of the first: the first asked what kind of content, this one asks for the content.
+3. **If neither has it**, one of two things:
+   - build the section with stand-ins, each marked `data-assumed` and listed in the report as a stand-in;
+   - or leave the section out, and list it in the report as left out because its real content is missing.
+
+**Proof is never stood in.** Reviews, quotes, customer names, statistics and figures are either real or absent. A section that needs proof the run does not have is left out.
+
+## Skip and silence
+
+They are different, and they end differently.
+
+- **Skip** — the user hands the choice over in words: "just pick something", "just do it", or the equivalent in any language. An unattended run counts as a skip too. The agent picks the recommendation that fits the insight best, says which one and why, and says where the user can correct it. A skip lets the agent pick the kind of content. It never lets the agent write fake content.
+- **Silence** — the user does not answer the question. The agent makes no pick. It restates the open question once, at the next stop. If it is still unanswered, the section is built from the product's own real content only, or left out and reported as undecided.
+
+## Every path has a correction point
+
+| How the section was decided | Where the user can correct it |
+|---|---|
+| The user's pick, or the user's own words, at step 3c | The direction stop (end of step 3), which shows the content picks. |
+| Agent pick on an explicit skip, at step 3c | Now, or at the next stop the run makes. The direction stop shows it; when that stop is waived under "just do it", the next stop after it does. |
+| Silence at step 3c | The question is restated once at the next stop. |
+| Any pick made in a step-6 re-run | Right after that section is built: the agent shows the section with the pick named, before moving on to the next section. |
+| Any pick in an unattended run | The report, which lists every pick with its reason. |
+
+At a correction point, show the wording as it will appear on the page. The spec is recorded in the user's language and translated into the existing page's language when step 6 builds it, so the translated wording is what the user checks.
+
+A correction in code is free. A correction that needs a new or changed picture is a fix and needs a yes.
+
+## Rules
+
+- **Never fill an undecided section with invented content.** No invented statistics, reviews, quotes, customers, figures or proof — ever. No path in this file ends in content the agent made up and presented as real.
+- **Ask once per stop, then move on.** Don't re-ask the same section in a loop. One restatement at the next stop is allowed after silence. A section still undecided when the rebuild reaches it gets the ask-gate once more there (see below). Asking for the real content after a pick is a different question and is always allowed.
+- **Take the approach, never the copy.** A recommendation's approach (how the component is built, what it is called, when it is used) is the material. Never copy a design system's or a reference's screens, words, logos or illustrations.
+- **The pick is binding for the build.** Step 6 builds with the design that was already decided — the recorded content spec, filled with the real content collected for it, adapted to the agreed direction. Never swap in a different component after the pick without asking.
+- **If component.gallery has no matching component**, say so plainly, then fall back in this order: a reference MCP (P6) if one is connected, otherwise the insight alone. Report which source the recommendation came from. If no recommendation exists at all, the section waits for the user's own words.
+
+## Where it sits in the workflow
+
+- **Step 3c**, inside step 3, before the directions are written (step 3d) and before the direction stop: every undecided section gets its ask-gate here, so the direction stop also shows the content picks and lets the user correct them.
+- **Step 6, again if needed:** if a section's content is still undecided when the rebuild reaches it, stop at that section and run the ask-gate there instead of inventing content to fill the gap. The direction stop has already passed, so this re-run has its own correction point: show the built section with the pick named before moving on.
+- **Gate G** (`gates.md`) checks it in two parts. G1, at step 3, checks that the ask-gate ran where it should have and that every section ended as the user's pick, the user's own words, an agent pick on an explicit skip (announced), or undecided. G2, after the rebuild, checks that the build followed each spec, that the content is real or marked, and that every step-6 pick was shown.

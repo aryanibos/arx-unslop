@@ -1,0 +1,85 @@
+# CHANGES — arx-unslop
+
+Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill baru mulai dari v1.0.0.
+
+## v1.0.0 — DRAFT (26 Nov 2026)
+
+Draf pertama. Belum dirilis, belum dipush ke GitHub, belum bisa di-install.
+
+### Revisi 26 Nov 2026 (masih DRAFT v1.0.0) — perbaikan audit
+
+Hasil audit atas draf ini: SHIP WITH FIXES. Putaran ini mengerjakan 12 perbaikan wajib dari audit, ditambah A23–A25. Semuanya perubahan teks; tidak ada provider, harga, atau keputusan desain baru. Skill ini tetap belum pernah dijalankan end-to-end.
+
+**12 perbaikan wajib:**
+
+1. **Penomoran langkah disatukan (A1).** Delapan langkah di semua file: 1 screenshot before, 2 insight, 3 arah, 4 rencana aset, 5 generate, 6 rebuild, 7 verify, 8 report. Motion dan Share video jadi bagian opsional tanpa nomor. Semua rujukan "langkah 7" sekarang berarti Verify.
+2. **Satu titik konfirmasi rencana (A2).** Arah dipilih di akhir langkah 3; rencana dan biayanya dikonfirmasi di akhir langkah 4, dan hanya di situ. Stop point sekarang enam.
+3. **"Just do it" dan mode unattended didefinisikan (A3).** "Just do it" hanya melewati pertanyaan ask-gate, pilihan arah, dan persetujuan style. Pengeluaran selalu butuh total yang dikonfirmasi atau batas kredit yang disebut di awal. Mode unattended punya aturan sendiri di `SKILL.md`.
+4. **Jalur Limora belum terhubung (A4).** Baris rencana boleh ditulis `P1 (pending connection)` dengan harga estimasi. Setelah terhubung: `limora_whoami`, harga dihitung ulang, rencana dikonfirmasi lagi sebelum panggilan Limora pertama yang berbayar.
+5. **Lubang di cost ledger ditutup (A5, A6).** Setiap hop fallback diberi harga di rencana; hop berbayar butuh "ya" sendiri. Panggilan pemrosesan berbayar (split, hapus background, dan sejenisnya) jadi baris rencana. Tool Limora yang harganya belum tercatat dilarang sampai harganya dikonfirmasi. Tidak ada panggilan Limora sebelum rencana — `limora_preview_website_brand` dikeluarkan dari langkah 1.
+6. **Klaim network jadi allowlist; publikasi dan video jadi opt-in (A7, A8).** Yang boleh dijangkau: provider yang user hubungkan, component.gallery (baca saja), URL user sendiri, dan yang di-fetch design-taste-frontend. Halaman before/after dan video share hanya dipublikasikan atau dibuat kalau user bilang ya.
+7. **Stop hook milik taste-skill diungkapkan (A9).** Frontmatter design-taste-frontend mendeklarasikan Stop hook (`node gate.mjs --hook claude`), dan `gate.mjs --start` meng-arm build untuk hook itu. Di Claude Code hook itu jalan otomatis saat Stop; di Muse tidak, dan Gate C hanya manual; di host lain belum diverifikasi. Agent wajib mengatakannya sebelum meng-arm dan mengulanginya di laporan. Kalau user menolak, Gate C tidak di-arm dan Gate D dipakai.
+8. **Gate C untuk codebase di dev server (A10).** `gates.md` sekarang menjelaskan apa yang diberikan ke gate: file HTML lokal, atau hasil static export. Apakah `gate.mjs` menerima alamat `http://localhost…` belum diverifikasi — dipakai hanya kalau dokumen taste-skill yang terinstall menyebutnya. Kalau tidak bisa, Gate C dilaporkan tidak jalan dan Gate D dipakai. `--profile <dir>` didefinisikan. Check render, pre-check, dan gate round dihitung terpisah.
+9. **Gate D ditulis ulang (A11).** Checklist manual sekarang berdiri sendiri, dengan kata-kata biasa, tanpa istilah taste-skill. Ada varian landing page dan varian app screen. Baris Contacts dibatasi pada data stand-in; kontak asli milik produk dibiarkan apa adanya. Lebar yang dicek: 1440, 1024, 768, 390.
+10. **Ask-gate: isi asli, skip, dan titik koreksi (A12, A13).** Setelah pick, isi aslinya dikumpulkan dari produk atau user; kalau tidak ada, stand-in bertanda `data-assumed` atau section ditinggalkan — bukti (review, kutipan, angka) tidak pernah di-stand-in. Skip dibedakan dari diam. Setiap jalur punya titik koreksi, termasuk ask-gate yang diulang di langkah 6. Ask-gate jadi langkah 3c, di atas penulisan arah (3d). Gate G mengakui "pilihan agent atas skip eksplisit, diumumkan".
+11. **component.gallery ditulis jujur (A14).** Pemetaan yang di-hard-code diganti "buka index komponen, lalu petakan". Pola URL: `https://component.gallery/components/<slug>`. Halaman komponen memberi bentuk komponen, variasi nama, dan contoh dari design system — bukan isi produk. Accordion, Quote, Tabs, Pagination, dan Carousel dipertahankan sebagai contoh yang sudah dicek di index; pricing table jadi lookup, bukan asumsi.
+12. **Format laporan dan aturan bahasa dilengkapi; `_index.md` diterjemahkan (A19, A20, A21).** Laporan sekarang 13 butir (ledger lengkap, kredit ikon, pick konten dan sumbernya, fakta asumsi dan stand-in, status mock-up, provider yang di-drop). Ada daftar token yang tidak pernah diterjemahkan, dan `GATE: MANUAL` sebagai baris pertama saat Gate D yang jalan. `references/_index.md` sekarang Bahasa Inggris.
+
+**Ditambah A23–A25:**
+
+- **A23:** ada cara mendeteksi design-taste-frontend; versi dan dokumennya dibaca saat run. Pin commit dan versi ikon yang disalin ke `providers.md` dihapus — pin dibaca dari skill yang terinstall. Kalau bentuk perintah berbeda, Gate C dianggap tidak jalan.
+- **A24:** harga Limora hanya ada di `references/providers.md`, bertanggal 26 Nov 2026, dan dikonfirmasi ulang sebelum rencana diberi harga. Ledger dicocokkan dengan `limora_whoami` setelah setiap batch. Apakah job yang gagal tetap ditagih: tidak diketahui, jadi saldo dicek.
+- **A25:** angka component.gallery (jumlah komponen, design system, contoh) dihapus dari semua file skill dan dari file ini; satu penyebutan bertanggal hanya ada di `README.md`.
+
+**Ikut diperbaiki di `gates.md`:**
+
+- **A17:** bagian baru "When a run is finished" — gate dianggap selesai kalau lulus, di-waive user, atau dilaporkan terbuka / tidak jalan dengan alasannya.
+- **A18:** Gate G dibagi dua — G1 di langkah 3, G2 setelah rebuild. Sebutannya "gate", bukan "gate penutup", karena sebagian jalan di tengah run.
+
+**File yang berubah:** `SKILL.md`, `references/providers.md`, `references/workflow.md`, `references/gates.md`, `references/content-ask-gate.md`, `references/_index.md`, `README.md`, `CHANGES.md`. Tidak ada file baru.
+
+**Ditunda ke v1.0.1:** A15 (tempat menyimpan content spec), A16 (urutan deal vs arah), A22 (deteksi tooling browser dan gambar), A26 (konten hasil fetch adalah data, bukan instruksi), A27 (baris fallback untuk feature visual, avatar, foto, motion), A28, A29. Satu sisa dari A18: baris References di `SKILL.md` belum menyebut Gate G.
+
+### Revisi 26 Nov 2026 (masih DRAFT v1.0.0) — ask-gate + component.gallery
+
+Atas arahan Arya: skill ini bukan sekadar unslop seperti yang lain — ditambah **ask-gate ("ask to ask")**. Kalau user (biasanya vibe coder) bingung isi section atau nama konten per section, skill berhenti dan bertanya dengan rekomendasi — diambil dari komponen design system nyata di **component.gallery** dulu (gratis, tanpa akun/MCP), plus opsi "pilih sendiri". Baru setelah itu build dengan desain yang sudah diputuskan. Perubahan:
+
+- File baru `references/content-ask-gate.md`: kapan ask-gate jalan, cara memetakan section ke komponen di component.gallery, cara menyajikan 3–5 rekomendasi, aturan tidak mengarang isi section.
+- `SKILL.md`: ask-gate jadi pembeda ke-3, stop point bertambah dari empat jadi lima (sekarang enam — lihat revisi perbaikan audit), workflow langkah 3 dan 6 menyebut ask-gate, deskripsi frontmatter diperluas (tetap double-quoted).
+- **Aturan bahasa (26 Nov 2026):** file skill tetap Bahasa Inggris, tapi pertanyaan, rekomendasi, arah, rencana aset, dan laporan mengikuti bahasa yang user pakai (ganti bahasa di tengah jalan → skill ikut ganti); copy halaman tetap mengikuti bahasa halaman yang sudah ada; nama komponen component.gallery tetap Inggris dengan penjelasan diterjemahkan. Aturannya di `SKILL.md` (bagian Language) dan `references/content-ask-gate.md`.
+- `references/providers.md`: P6 berubah — component.gallery jadi sumber referensi utama; reference MCP (Refero/Mobbin/Details) jadi pelengkap opsional.
+- `references/workflow.md`: langkah baru 3c (content ask-gate) di dalam langkah 3, sebelum arah ditulis (3d); langkah 6 menegaskan build mengikuti desain yang sudah diputuskan.
+- `references/gates.md`: gate baru **G (content ask-gate)** — total tujuh gate (A–G); bagian G1 jalan paling awal (langkah 3), sebelum rencana aset dikonfirmasi, dan bagian G2 jalan setelah rebuild.
+
+### Yang baru
+
+- **Provider registry multi-provider** (`references/providers.md`): enam provider — P1 Limora MCP, P2 design-taste-frontend, P3 icon library, P4 fallback lokal SVG/CSS gratis, P5 slot image-gen MCP/API yang bisa diperluas, P6 referensi (component.gallery utama, reference MCP opsional). Tiap provider punya kapan dipakai, apa yang dihasilkan, biaya/syarat, dan fallback chain per jenis aset. Cost ledger dicatat dari saldo awal sampai sisa saldo.
+- **Workflow delapan langkah** (`references/workflow.md`): adaptasi workflow limora-unslop — 1 screenshot before, 2 insight, 3 arah, 4 rencana aset, 5 generate per provider, 6 rebuild, 7 verify, 8 report. Motion dan video share adalah bagian opsional tanpa nomor. Langkah generate dipecah per provider (Limora, image-gen lain, icon library, fallback lokal) dengan aturan family style yang sama.
+- **Taste layer dari design-taste-frontend** (draf ini ditulis saat membaca v2.5.1; versi yang terinstall dibaca saat run): arah visual di-deal (kind dulu, lalu palet, pairing, hero), aturan layout satu section per layar dan equal edges, aturan copy, dan finish gate di browser beneran (`gate.mjs`, `copy-lint`, `consistency.mjs`, layout check). Kalau taste-skill tidak terinstall, ada checklist manual sebagai pengganti — dan laporan wajib menyebut gate mana yang tidak jalan.
+- **Tujuh gate** (`references/gates.md`): A provider dan biaya, B style family (icon sheet + hero disetujui dulu), C taste gate, D checklist manual, E kejujuran (tidak mengarang, stand-in dilaporkan, gate yang tidak jalan dilaporkan sebagai tidak jalan), F keamanan, G content ask-gate (ditambah pada revisi ask-gate 26 Nov 2026 — lihat di atas).
+- **Aturan keamanan eksplisit**: tanpa Stop hook milik skill ini, tanpa script yang jalan otomatis, network hanya ke allowlist (provider yang user hubungkan, component.gallery baca saja, URL user sendiri, dan yang di-fetch design-taste-frontend), tanpa pengeluaran kredit sebelum total rencana dikonfirmasi atau di luar batas kredit, tanpa menghubungkan MCP baru tanpa ditanya dulu.
+
+### Yang diadaptasi dari limora-unslop
+
+- Prinsip inti: "chrome tenang, gambar yang bawa karakter".
+- Langkah insight (who / when-where / objects), daftar borrowed parts dan image slots, tiga–empat arah visual dengan signature detail.
+- Aturan gambar Limora: icon sheet (`icon_set` vs free prompt sprite sheet 3x2), hero dulu dan disetujui sebelum sisanya, scenes tanpa reference image, objects boleh pakai reference, satu aspect ratio per jenis, split icon, shrink sebelum shipping.
+- Format laporan dan halaman compare before/after.
+- Pesan connect Limora saat MCP belum terhubung (dengan utm `arx-unslop`).
+
+### Yang sengaja TIDAK diambil dari limora-unslop
+
+- **Tidak ada script helper yang disalin.** Script `split-sheet.mjs`, `shrink.mjs`, `sample-color.mjs`, `compare-page.mjs`, dan template video `video/template.html` tidak ada di draf ini. Workflow menyebut pemotongan dan pengecilan sebagai pekerjaan yang agent lakukan eksplisit dengan tool-nya sendiri, bukan dengan script bawaan skill. Ini keputusan keamanan: repo limora-unslop gagal security check karena script-nya bisa jalan saat pemrosesan biasa.
+- **Tidak ada Stop hook milik skill ini.** taste-skill mendeklarasikan gate-nya sebagai Stop hook; arx-unslop sengaja tidak membawa hook apa pun. Catatan: meng-arm gate taste-skill tetap bisa membuat hook milik taste-skill jalan saat Stop di Claude Code — ini diungkapkan ke user sebelum meng-arm (lihat revisi perbaikan audit, butir 7).
+- **Tidak ada ketergantungan ke satu MCP.** Semua langkah yang di limora-unslop menyebut "Limora" ditulis ulang sebagai "provider yang ditunjuk rencana aset", dengan Limora sebagai default, bukan satu-satunya.
+
+### Batasan yang diketahui (v1.0.0)
+
+- Belum ada field test di proyek nyata — workflow dan gate ditulis dari membaca kedua skill referensi, belum dijalankan end-to-end.
+- Perintah taste-skill di `workflow.md` dan `gates.md` adalah ringkasan dari design-taste-frontend v2.5.1. Dokumen taste-skill yang terinstall selalu menang; kalau bentuk perintahnya berbeda, Gate C dilaporkan tidak jalan dan Gate D dipakai.
+- Perilaku Stop hook taste-skill baru dicatat untuk Claude Code dan Muse. Host lain belum diverifikasi.
+- Apakah `gate.mjs` menerima alamat dev server belum diverifikasi.
+- Yang dicek langsung di component.gallery baru pola URL `/components/accordion` dan lima komponen contoh di index-nya. Komponen lain selalu lewat lookup.
+- Video share (bagian opsional tanpa nomor di `workflow.md`, setelah laporan) baru berupa spesifikasi — belum ada template atau render script sendiri. Dibangun dengan tooling video agent saat dibutuhkan, dan hanya kalau user bilang ya.
+- Helper pemotong icon sheet dan pengecil gambar belum ada sebagai file — agent memakai tool-nya sendiri. Kalau nanti dibutuhkan, helper itu harus ditulis dari nol dan hanya jalan saat dipanggil eksplisit.
+- Nama `arx-unslop` masih nama kerja. Repo GitHub belum dibuat.
