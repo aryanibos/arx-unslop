@@ -1,6 +1,16 @@
+> Hak cipta © 2026 Arya Isnaidi. Berlisensi MIT — lihat [LICENSE](LICENSE).
+
 # arx-unslop
 
-> **Status: DRAFT v1.0.0 — belum dirilis, belum dipush ke GitHub, belum bisa di-install.**
+> **Status: DRAFT v1.0.1 — revisi ask-gate (referensi dulu, tulis sendiri 3000 karakter). v1.0.0 sudah dirilis di GitHub (tag v1.0.0, Latest).**
+
+## Install
+
+[![arx-unslop on skills.sh](https://skills.sh/b/aryanibos/arx-unslop)](https://skills.sh/aryanibos/arx-unslop)
+
+```bash
+npx skills add aryanibos/arx-unslop
+```
 
 Skill anti-slop UI multi-provider. Memberi layar yang dibangun AI gambar-gambar milik produk itu sendiri — bukan bagian pinjaman yang sama di semua template — lalu membangun ulang layar di sekitar gambar tersebut.
 
@@ -12,7 +22,7 @@ Layar hasil AI kelihatan sama karena terbuat dari bagian pinjaman: ikon dari lib
 
 1. **Provider registry, bukan 1 MCP.** Setiap gambar digambar provider yang paling cocok, dengan fallback chain per aset. Kalau satu provider mati, kehabisan kredit, atau stylenya tidak cocok, kerja pindah ke provider berikutnya tanpa mengubah workflow.
 2. **Taste layer + finish gate.** Arah visual, layout, copy, dan verifikasi mengikuti `design-taste-frontend` (taste-skill) kalau skill itu terinstall. Hasilnya dicek di browser beneran, bukan dari baca kode.
-3. **Ask-gate, bukan keputusan diam-diam.** Kalau user — biasanya vibe coder — bingung isi section atau nama konten per section, skill berhenti dan bertanya, dengan rekomendasi dari komponen design system nyata di component.gallery dulu, plus opsi "pilih sendiri". Setelah user memilih, skill mengumpulkan isi aslinya dari produk atau dari user — isi tidak pernah dikarang. Skill bikin user tetap mikir, bukan nurut. Aturannya di `references/content-ask-gate.md`.
+3. **Ask-gate, bukan keputusan diam-diam.** Kalau user — biasanya vibe coder — bingung isi section atau nama konten per section, skill berhenti dan bertanya. Ditanya dulu apakah user punya referensi sendiri (URL, screenshot, link Figma, atau teks); kalau tidak ada, baru rekomendasi dari komponen design system nyata di component.gallery, plus opsi "pilih sendiri" dan "tulis sendiri" (batas 3000 karakter per section, tidak pernah dipotong diam-diam). Referensi user menang atas component.gallery kalau keduanya bertentangan. Setelah user memilih, skill mengumpulkan isi aslinya dari produk atau dari user — isi tidak pernah dikarang. Skill bikin user tetap mikir, bukan nurut. Aturannya di `references/content-ask-gate.md`.
 4. **Tanpa eksekusi otomatis dari skill ini.** Skill ini tidak membawa Stop hook dan tidak ada script yang jalan sendiri. Helper hanya jalan kalau agent memanggilnya eksplisit, dengan nama, di transcript. Satu hal di luar skill ini tetap bisa jalan sendiri: `design-taste-frontend` yang terinstall punya Stop hook-nya sendiri — lihat Keamanan.
 
 Tentang component.gallery: menurut catatan 26 Nov 2026, situsnya memuat 60 komponen, 95 design system, dan 2.671 contoh. Angka ini bisa berubah kapan saja dan hanya dicatat di README ini, tidak di file skill.
@@ -40,7 +50,7 @@ atau "Pakai arx-unslop untuk landing page ini."
 
 Skill berhenti di enam titik dan menunggu user:
 
-1. content ask-gate, kalau isi atau nama konten per section belum jelas (rekomendasi dari component.gallery, lalu isi aslinya dikumpulkan);
+1. content ask-gate, kalau isi atau nama konten per section belum jelas (referensi user dulu, rekomendasi dari component.gallery kalau tidak ada, lalu isi aslinya dikumpulkan);
 2. pilih arah visual;
 3. konfirmasi rencana aset + total biaya;
 4. setujui icon sheet dan hero sebelum sisanya digambar;

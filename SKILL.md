@@ -1,12 +1,14 @@
 ---
 name: arx-unslop
-description: "arx-unslop unslops an AI-built app or site with pictures drawn for this product alone, using more than one provider instead of one MCP: Limora for custom drawings, design-taste-frontend for direction, layout and the finish gate, real icon libraries for interface glyphs, a free local SVG and CSS fallback, and any image-generation MCP or API the user already connected. When the user does not know what a section should hold or what to call its content, it asks first, with recommendations drawn from real design-system components on component.gallery, then collects the real content. It finds the product's real-life insight, agrees a direction and an asset plan with the user, draws the set in one style, rebuilds the screen around the pictures, and verifies the result in a real browser before reporting what changed, what it cost, and what is still generic. Use it when a page looks AI-made, generic or templated, or when the user asks for custom icons, illustrations or a hero image. It ships no hook and no auto-run script of its own, never spends credits without a confirmed total or a credit cap the user set, and never connects a new provider without asking."
-version: "1.0.0"
+description: "arx-unslop unslops an AI-built app or site with pictures drawn for this product alone, using more than one provider instead of one MCP: Limora for custom drawings, design-taste-frontend for direction, layout and the finish gate, real icon libraries for interface glyphs, a free local SVG and CSS fallback, and any image-generation MCP or API the user already connected. When the user does not know what a section should hold or what to call its content, it asks first — for the user's own reference, or with recommendations drawn from real design-system components on component.gallery, plus a write-it-yourself option capped at 3,000 characters per section — then collects the real content. It finds the product's real-life insight, agrees a direction and an asset plan with the user, draws the set in one style, rebuilds the screen around the pictures, and verifies the result in a real browser before reporting what changed, what it cost, and what is still generic. Use it when a page looks AI-made, generic or templated, or when the user asks for custom icons, illustrations or a hero image. It ships no hook and no auto-run script of its own, never spends credits without a confirmed total or a credit cap the user set, and never connects a new provider without asking."
+version: "1.0.1"
 license: MIT
 metadata:
   author: aryanibos
   based-on: limora-unslop by Adrien Ninet (reference only, not a fork)
 ---
+
+> Copyright © 2026 Arya Isnaidi. Licensed under the MIT License — see [LICENSE](LICENSE).
 
 # arx-unslop
 
@@ -22,7 +24,7 @@ limora-unslop draws everything through one provider, Limora's MCP. arx-unslop ke
 
 1. **A provider registry, not one MCP.** Every picture is drawn by the provider that fits it best, with a fallback chain per asset. If one provider is down, out of credits, or the wrong style, the work moves to the next one without changing the workflow. The registry lives in `references/providers.md`.
 2. **A taste layer and a finish gate.** Direction, layout, copy and verification follow design-taste-frontend (taste-skill) whenever it is installed. The rebuild is checked in a real browser, not by reading code. The gates live in `references/gates.md`.
-3. **Ask-gates, not silent decisions.** When the user — often a vibe coder — does not know what a section should hold or what to call its content, the skill stops and asks, with recommendations taken from real design-system components on component.gallery first, plus a choose-your-own option. Then it collects the real content for the pick. A skill should make you think, not make you obey: content is never invented to fill a gap. The rules live in `references/content-ask-gate.md`.
+3. **Ask-gates, not silent decisions.** When the user — often a vibe coder — does not know what a section should hold or what to call its content, the skill stops and asks. It asks for the user's own reference first (a URL, a screenshot, a Figma link, or a few lines of text); when there is none, it offers recommendations taken from real design-system components on component.gallery, plus a choose-your-own and a write-it-yourself option capped at 3,000 characters per section. The user's reference wins over component.gallery when they disagree. Then it collects the real content for the pick. A skill should make you think, not make you obey: content is never invented to fill a gap. The rules live in `references/content-ask-gate.md`.
 
 A fourth difference is deliberate: **this skill runs nothing by itself.** There is no Stop hook and no script that runs on its own. Any helper runs only when the agent calls it by name, out loud, in the transcript. That is a safety rule, not a missing feature. One thing outside this skill can still run on its own: the installed design-taste-frontend declares its own Stop hook, and arming its gate can make that hook run in Claude Code. See Safety below.
 
@@ -64,7 +66,7 @@ Eight steps, in order. The full detail of each step is in `references/workflow.m
 
 1. **Screenshot before.** Judge the screen by how it renders, never by reading the code alone. Keep a full-page screenshot of the original at 1440 px wide (`before.png`).
 2. **Find the insight.** Who uses it, when and where they use it, what objects fill their day — one line each. The objects become the icons; the when and where becomes the banner scene.
-3. **Agree a direction.** If the user does not know what a section should hold or what to call its content, run the content ask-gate first (step 3c in `references/workflow.md`): recommendations from real design-system components on component.gallery, plus a choose-your-own option, then the real content for the pick. Then write three or four directions, grounded in references when any were collected, each with a name, palette, drawing style, type, banner scene, sample icon and signature detail. The direction is set with design-taste-frontend's deal when it is installed (kind first, then palette, pairing and hero). Stop and wait for the user to pick the direction. The plan and its cost are not confirmed here; that is step 4.
+3. **Agree a direction.** If the user does not know what a section should hold or what to call its content, run the content ask-gate first (step 3c in `references/workflow.md`): ask for the user's own reference first; when there is none, recommendations from real design-system components on component.gallery; always a choose-your-own and a write-it-yourself option capped at 3,000 characters per section; then the real content for the pick. Then write three or four directions, grounded in references when any were collected, each with a name, palette, drawing style, type, banner scene, sample icon and signature detail. The direction is set with design-taste-frontend's deal when it is installed (kind first, then palette, pairing and hero). Stop and wait for the user to pick the direction. The plan and its cost are not confirmed here; that is step 4.
 4. **Plan the assets.** List every borrowed part and every image slot, then write one line per asset: what it shows, which provider draws it, its fallback chain with the cost of each hop, and its cost. Add a line for every paid processing call (splitting an icon sheet, removing a background). The icon sheet and the hero go first. Give the total and the balance. The user confirms this plan and its total before anything is spent.
 5. **Generate the assets, per provider.** Draw the confirmed plan in its order. Approve the icon sheet and the hero before drawing the rest, so a wrong style is caught after 2 images, not 12. Say the running total as you go, and reconcile it against the balance after each batch.
 6. **Rebuild the screen around the assets.** Keep the product's features, content and section order. Change how it looks: every image in its slot, icons everywhere the product names a thing, banner on top with the headline on its empty side, one accent, neutrals tinted toward the banner's palette, calm chrome, a spacing scale of 4, 8, 12, 16, 24, 32, 48 and 64 px, two typefaces at most, copy specific to the product and short. Build each section with the design that was already decided — the component pattern the user picked at the content ask-gate, filled with the real content collected for it and adapted to the agreed direction. If a section's content is still undecided when the rebuild reaches it, run the ask-gate there instead of inventing content to fill the gap.
@@ -77,7 +79,7 @@ Two optional sections carry no step number: **Motion** (between steps 6 and 7) a
 
 The skill stops for the user at six places:
 
-- **Content ask-gate** (step 3c, and again in step 6 if a section is still undecided): when the user does not know what a section should hold or what to call its content, the skill stops and asks with recommendations from component.gallery, then collects the real content for the pick. Never fill an undecided section with invented content.
+- **Content ask-gate** (step 3c, and again in step 6 if a section is still undecided): when the user does not know what a section should hold or what to call its content, the skill stops and asks — for the user's own reference first, then with recommendations from component.gallery when there is none, always with a choose-your-own and a write-it-yourself option (3,000 characters per section) — then collects the real content for the pick. Never fill an undecided section with invented content.
 - **Direction pick** (end of step 3): the user picks one direction. Nothing about cost is confirmed here.
 - **Asset plan and cost** (end of step 4): the user confirms the plan and its total before any credit is spent. If Limora was connected after the plan was written, the re-priced plan is confirmed again before the first Limora call.
 - **Style approval** (middle of step 5): the user approves the icon sheet and the hero before the rest is drawn.
@@ -157,7 +159,7 @@ End every run with this report, in this order. Write the report in the user's la
    - every fix, regeneration and paid fallback, each with the yes that approved it;
    - balance left, and any mismatch found when reconciling against `limora_whoami`.
 6. **Credits:** every icon's set, source and licence.
-7. **Content picks and sources:** for each section that went through the ask-gate — the pick, who made it (the user, the user's own words, or the agent on an explicit skip), where the recommendation came from (component.gallery, a reference MCP, the insight alone), and where the real content came from.
+7. **Content picks and sources:** for each section that went through the ask-gate — the pick, who made it (the user, the user's own words, or the agent on an explicit skip), where the recommendation came from (the user's own reference, component.gallery, a reference MCP, the insight alone), and where the real content came from.
 8. **Assumed facts and stand-ins:** every element marked `data-assumed`, every stand-in, and every section left out because its real content is still missing.
 9. **Mock-up status:** whether the result is in the project's own stack or a mock-up in code for the real site's developer.
 10. **Dropped providers:** each provider dropped from the plan, why, and the fallback used instead.
@@ -168,8 +170,8 @@ End every run with this report, in this order. Write the report in the user's la
 ## References
 
 - `references/providers.md` — the provider registry: when each provider is used, what it makes, what it costs, and its fallback chain.
-- `references/content-ask-gate.md` — the content ask-gate: when the user does not know a section's content or names, ask with recommendations from real design-system components on component.gallery first, then collect the real content.
+- `references/content-ask-gate.md` — the content ask-gate: when the user does not know a section's content or names, ask for the user's own reference first, then with recommendations from real design-system components on component.gallery, plus choose-your-own and write-it-yourself (3,000 characters per section), then collect the real content.
 - `references/workflow.md` — the eight steps in full detail.
-- `references/gates.md` — the finish gates: provider and cost, style family, taste, manual checklist, honesty, safety.
+- `references/gates.md` — the finish gates: provider and cost, style family, taste, manual checklist, honesty, safety, and the content ask-gate (Gate G, split into G1 at step 3 and G2 after the rebuild).
 - `references/_index.md` — index of this folder.
 

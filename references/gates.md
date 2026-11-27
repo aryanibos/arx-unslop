@@ -1,3 +1,5 @@
+> Copyright © 2026 Arya Isnaidi. Licensed under the MIT License — see [LICENSE](../LICENSE).
+
 # Gates
 
 A run is not finished while a gate below is still open. The gates run in order: content first (nothing about a section is decided silently — Gate G runs at step 3, before the plan is confirmed), cost second (nothing is spent before it passes), style third (a wrong style is caught after 2 images), taste fourth (the rebuild is checked in a real browser), and honesty and safety last (the report must be true about what happened).
@@ -184,22 +186,25 @@ Gate G has two parts, because one check cannot cover both ends of the run. **G1*
 **Passes when:**
 
 - Every section whose content or names the user did not know, or the agent could not infer from the insight or the existing screen, went through the ask-gate. Sections whose content was already known were not asked about.
+- For each such section the agent first asked the user for their own reference (a URL, a screenshot or image, a Figma link, or a few lines of text). When a reference was given it was read, mapped to a component pattern, and presented as "like your reference" with alternatives; when the reference and component.gallery disagreed, the reference won and the record says so.
 - For each such section the component.gallery component index was looked up before any component was named. No component was assumed to exist. Where nothing fitted, the user was told so and the fallback source was used (a reference MCP when one is connected, otherwise the insight alone).
-- The user was shown 3 to 5 numbered recommendations plus "choose your own". What the agent suggested the product could put inside a component was labelled as the agent's suggestion, not as something the site says.
+- The user was shown 3 to 5 numbered recommendations plus "choose your own" and "write it yourself" (capped at 3,000 characters per section, never truncated silently). What the agent suggested the product could put inside a component was labelled as the agent's suggestion, not as something the site says.
 - Every section ended in exactly one of these outcomes, and the outcome is recorded:
   - **the user's pick** from the recommendations;
-  - **the user's own words** (choose your own);
+  - **the user's own words** (choose your own, or write it yourself);
   - **an agent pick on an explicit skip, announced** — the user handed the choice over in words ("just pick something", "just do it", or the equivalent in any language), or the run is unattended; the agent said which recommendation it picked and why, and told the user where they can correct it;
   - **undecided** — the user was silent; no pick was made, and the question was restated once at the next stop.
-- Each pick is recorded as the section's content spec: the name, the kind of content it holds, the pattern it follows, who made the pick, and where the recommendation came from.
+- Each pick is recorded as the section's content spec: the name, the kind of content it holds, the pattern it follows, who made the pick, and where the recommendation came from (the user's own reference, component.gallery, a reference MCP, the insight alone).
 - The direction stop showed the content picks, so each one had a correction point there. When that stop was waived, the picks were announced and can be corrected at the next stop the run makes; in an unattended run they are listed in the report with their reasons.
 
 **Fails when:**
 
 - A section's content or name was decided without asking and without an announcement.
+- A reference the user gave was ignored, or overridden by component.gallery without asking.
+- Free input over 3,000 characters was silently truncated.
 - Silence was treated as a skip, and the agent picked.
 - A component, or what a component.gallery page shows, was asserted without the lookup.
-- "Choose your own" was not offered.
+- "Choose your own" or "write it yourself" was not offered.
 - A pick has no point at which the user can correct it.
 
 **On fail:** go back to that section and run the ask-gate before the plan is confirmed. Nothing has been spent yet, so the correction is free.
@@ -214,7 +219,7 @@ Gate G has two parts, because one check cannot cover both ends of the run. **G1*
 - Every section left out or still undecided is listed in the report with its reason.
 - Every ask-gate that re-ran in step 6 had its own correction point: the built section was shown to the user with the pick named before the next section was started. In an unattended run, those picks are listed in the report instead.
 - Each spec was translated into the page's language when it was built, and the translated wording was shown at that section's correction point.
-- The report's "Content picks and sources" item lists, for each section: the pick, who made it (the user, the user's own words, or the agent on an explicit skip), where the recommendation came from (component.gallery, a reference MCP, the insight alone), and where the real content came from.
+- The report's "Content picks and sources" item lists, for each section: the pick, who made it (the user, the user's own words, or the agent on an explicit skip), where the recommendation came from (the user's own reference, component.gallery, a reference MCP, the insight alone), and where the real content came from.
 
 **Fails when:**
 

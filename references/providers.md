@@ -1,3 +1,5 @@
+> Copyright © 2026 Arya Isnaidi. Licensed under the MIT License — see [LICENSE](../LICENSE).
+
 # Provider registry
 
 arx-unslop draws from a registry, not from one MCP. Each provider entry answers four questions: when is it used, what does it make, what does it cost or need, and what happens when it is not there.

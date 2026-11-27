@@ -1,3 +1,5 @@
+> Copyright © 2026 Arya Isnaidi. Licensed under the MIT License — see [LICENSE](../LICENSE).
+
 # Content ask-gate
 
 A skill should make you think, not make you obey. This is the ask-gate of arx-unslop: when the user does not know what a section should hold or what to call its content, the skill stops and asks — with real recommendations, not with a guess. Then it collects the real content for the pick.
@@ -10,11 +12,20 @@ A skill should make you think, not make you obey. This is the ask-gate of arx-un
 
 It does **not** trigger when the user already knows the content, or when the content is copied from the product itself (its real features, prices, names, data). Known content is built, not asked about.
 
-## The source: component.gallery first
+## First: ask for the user's own reference
 
-The first place to look is **component.gallery** — https://component.gallery/ — a free repository of interface components collected from real design systems. No account, no MCP, no credits: the agent reads it with the browser or a fetch, read-only, and sends it nothing about the product.
+Before any recommendation, ask the user one question: do they have a reference for this section? A reference is anything that shows what they want: a URL, a screenshot or image, a Figma link, or a few lines of text describing it.
 
-Why this source first: a component page shows the same pattern as many different design systems ship it, with the names each system gives it. That is what an unsure user needs to name a section — not one opinion, but the real range of what the thing is called and how it is built.
+- **If they have one, read it first.** Open the URL, look at the image, read the text. The reference is the anchor for this section: it shows the user's taste, which no recommendation list can guess.
+- **Map the reference to a component pattern.** Find the component on component.gallery whose pattern the reference follows (see "Look it up" below). Present the pick as "like your reference" — the component's name, how the reference builds it — plus one or two alternatives from the same lookup, so the user can still say no.
+- **If the reference and component.gallery disagree, the reference wins.** component.gallery is a pattern library; the user's reference is what they actually want. Say so when it happens, and record the reference as the source of the pick.
+- **If they have no reference,** go to component.gallery below.
+
+## Then: component.gallery
+
+The next place to look is **component.gallery** — https://component.gallery/ — a free repository of interface components collected from real design systems. No account, no MCP, no credits: the agent reads it with the browser or a fetch, read-only, and sends it nothing about the product.
+
+Why this source: a component page shows the same pattern as many different design systems ship it, with the names each system gives it. That is what an unsure user needs to name a section — not one opinion, but the real range of what the thing is called and how it is built.
 
 **What a component page yields:**
 
@@ -35,17 +46,26 @@ How to use it:
 
    Anything else is a lookup, not a given. A pricing section, for example: check the index for a pricing-table component before naming one. If there is none, say so and look for the closest pattern (a table, a set of cards) or use the fallback source below. If the mapping is unclear, say so and ask the user which component the section feels like.
 2. **Fetch the component page** at `https://component.gallery/components/<slug>`, with the slug taken from the index, never guessed (verified live: `/components/accordion`). Read the pattern: its structure, its naming variants, and how the design systems shown there build it.
-3. **Present 3 to 5 recommendations**, numbered, one line each: what the component is called, how it is built, and when it is the right choice. Shortlist them for this product's insight first. Present them in the user's language, keeping the component's name in English beside the explanation so the user can find it on the site. You may add what this product could put inside each one — a bakery's accordion could hold delivery questions — but label that as your own suggestion, not as something the site says.
-4. **Always offer "choose your own".** The user may name the content themselves, mix two patterns, or describe something else entirely. That answer counts as much as any recommendation.
+3. **Present 3 to 5 recommendations**, numbered, one line each: what the component is called, how it is built, and when it is the right choice. Shortlist them for this product's insight first. Present them in the user's language, keeping the component's name in English beside the explanation so the user can find it on the site. You may add what this product could put inside each one — a bakery's accordion could hold delivery questions — but label that as your own suggestion, not as something the site says. When the user gave a reference, present the recommendation that matches it first, named as "like your reference", with the others as alternatives.
+4. **Always offer "choose your own" and "write it yourself".** The user may name the content themselves, mix two patterns, or describe something else entirely — or write the section's content in their own words (see "Write it yourself" below). Those answers count as much as any recommendation.
 5. **Record the pick as the section's content spec** before building: the name, the kind of content it holds, the pattern it follows, who made the pick, and where the recommendation came from. The rebuild (workflow step 6) follows that spec.
+
+## Write it yourself
+
+Always offer a "write it yourself" option alongside the recommendations, in the user's language. The user writes the section's content in their own words — a headline, bullets, a quote, or a description of the pattern they want.
+
+- **Limit: 3,000 characters per section.** Say the limit when you offer it ("write it yourself, up to 3,000 characters"). A section holds a headline, a subhead, a few bullets and maybe one quote — about 1,000–1,500 characters in practice — so 3,000 leaves room without letting a whole page of copy into one section.
+- **Over the limit: never truncate silently.** If the user pastes more than 3,000 characters, say so and ask them to pick the part that belongs to this section. A silent cut is a silent decision, and this skill does not make those.
+- **The free input counts as the user's own words.** It is recorded as the pick's source, and it still goes through the same "collect the real content" step below when it only names a pattern instead of giving the content.
 
 ## Then collect the real content
 
 A pick decides the kind of content, not the content. "FAQ" is not the questions, and "customer quotes" is not the quotes. After the pick, get the real thing, in this order:
 
-1. **From the product:** the existing screen, the codebase, the user's own material.
-2. **From the user:** ask for it. This is a second question about the same section, and it is not a repeat of the first: the first asked what kind of content, this one asks for the content.
-3. **If neither has it**, one of two things:
+1. **From the user's reference**, when one was given: the reference may already hold the content.
+2. **From the product:** the existing screen, the codebase, the user's own material.
+3. **From the user:** ask for it. This is a second question about the same section, and it is not a repeat of the first: the first asked what kind of content, this one asks for the content.
+4. **If neither has it**, one of two things:
    - build the section with stand-ins, each marked `data-assumed` and listed in the report as a stand-in;
    - or leave the section out, and list it in the report as left out because its real content is missing.
 
@@ -75,6 +95,8 @@ A correction in code is free. A correction that needs a new or changed picture i
 ## Rules
 
 - **Never fill an undecided section with invented content.** No invented statistics, reviews, quotes, customers, figures or proof — ever. No path in this file ends in content the agent made up and presented as real.
+- **The user's reference wins.** When a reference the user gave and a component.gallery pattern disagree, build the reference. Say so, and record the reference as the source of the pick.
+- **Free input is capped at 3,000 characters per section, and never cut silently.** Over the limit, ask the user to pick the part for this section.
 - **Ask once per stop, then move on.** Don't re-ask the same section in a loop. One restatement at the next stop is allowed after silence. A section still undecided when the rebuild reaches it gets the ask-gate once more there (see below). Asking for the real content after a pick is a different question and is always allowed.
 - **Take the approach, never the copy.** A recommendation's approach (how the component is built, what it is called, when it is used) is the material. Never copy a design system's or a reference's screens, words, logos or illustrations.
 - **The pick is binding for the build.** Step 6 builds with the design that was already decided — the recorded content spec, filled with the real content collected for it, adapted to the agreed direction. Never swap in a different component after the pick without asking.

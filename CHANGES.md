@@ -1,6 +1,26 @@
+> Hak cipta © 2026 Arya Isnaidi. Berlisensi MIT — lihat [LICENSE](LICENSE).
+
 # CHANGES — arx-unslop
 
 Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill baru mulai dari v1.0.0.
+
+## v1.0.1 — DRAFT (27 Nov 2026)
+
+Revisi ask-gate, atas arahan Arya ("kalo dia punya referensi kamu mintain dulu, kalo dia ga ada kamu kasih rekomendasi, buatkan juga pilihan yang bisa dia input sendiri"). Belum dirilis, belum dipush ke GitHub.
+
+### Yang berubah
+
+1. **Referensi dulu, rekomendasi sesudahnya.** Ask-gate sekarang menanyakan satu hal dulu sebelum rekomendasi apa pun: apakah user punya referensi untuk section ini (URL, screenshot/gambar, link Figma, atau beberapa baris teks). Kalau ada, referensi dibaca dulu dan jadi jangkar section itu; pick disajikan sebagai "seperti referensimu" plus alternatif. Kalau tidak ada, baru rekomendasi 3–5 dari component.gallery seperti sebelumnya.
+2. **Referensi user menang.** Kalau referensi user bertentangan dengan pola component.gallery, yang dibangun adalah referensi user — dan laporan mencatat referensi sebagai sumber pick-nya.
+3. **Opsi "tulis sendiri", batas 3000 karakter per section.** Selalu ditawarkan bersama rekomendasi. Satu section isinya headline, subhead, beberapa bullet, dan mungkin satu kutipan — sekitar 1000–1500 karakter dalam praktik — jadi 3000 memberi ruang tanpa membiarkan satu halaman copy masuk ke satu section. Kalau user paste lebih dari 3000, agent tidak boleh memotong diam-diam: dia minta user memilih bagian yang untuk section ini.
+4. **Gate G ikut berubah.** G1 memeriksa: referensi ditanyakan dulu, referensi yang diberikan dibaca dan dipetakan, "pilih sendiri" dan "tulis sendiri" selalu ditawarkan, referensi menang atas component.gallery, dan input di atas 3000 karakter tidak pernah dipotong diam-diam. Sumber rekomendasi di laporan sekarang mencakup "referensi user sendiri".
+5. **Satu sisa A18 dibetulkan.** Baris References di `SKILL.md` sekarang menyebut Gate G (G1 di langkah 3, G2 setelah rebuild).
+
+**File yang berubah:** `SKILL.md` (versi jadi 1.0.1, deskripsi frontmatter, pembeda ke-3, langkah 3, stop point ask-gate, butir 7 format laporan, baris References), `references/content-ask-gate.md` (alur referensi dulu, section "Write it yourself", urutan pengumpulan isi, dua aturan baru), `references/workflow.md` (langkah 3c ditulis ulang dengan urutan baru), `references/gates.md` (G1 dan butir laporan G2), `README.md` (status, pembeda ke-3, stop point 1), `CHANGES.md` (file ini).
+
+**Koreksi atas catatan v1.0.0:** draf v1.0.0 mencatat skill "belum pernah dijalankan end-to-end". Sejak rilis v1.0.0, skill ini dijalankan end-to-end dua kali — revisi website ARX Skills (26 Nov 2026, arah Quiet professional lalu Toy box) dan mock-up UI Spotify (27 Nov 2026, arah Late Night Listening, Festival Pop ditolak user). Butir "Batasan yang diketahui" di bawah diperbarui sesuai fakta ini.
+
+**Tetap ditunda ke v1.0.2:** A29 (link utm Limora tanpa disclosure) dan sisa A15–A18, A22, A26–A28.
 
 ## v1.0.0 — DRAFT (26 Nov 2026)
 
@@ -75,7 +95,7 @@ Atas arahan Arya: skill ini bukan sekadar unslop seperti yang lain — ditambah 
 
 ### Batasan yang diketahui (v1.0.0)
 
-- Belum ada field test di proyek nyata — workflow dan gate ditulis dari membaca kedua skill referensi, belum dijalankan end-to-end.
+- Field test: workflow dan gate ditulis dari membaca kedua skill referensi; sejak rilis v1.0.0 skill dijalankan end-to-end dua kali — revisi website ARX Skills (26 Nov 2026, arah Quiet professional lalu Toy box) dan mock-up UI Spotify (27 Nov 2026, arah Late Night Listening; Festival Pop ditolak user). Lihat entri v1.0.1.
 - Perintah taste-skill di `workflow.md` dan `gates.md` adalah ringkasan dari design-taste-frontend v2.5.1. Dokumen taste-skill yang terinstall selalu menang; kalau bentuk perintahnya berbeda, Gate C dilaporkan tidak jalan dan Gate D dipakai.
 - Perilaku Stop hook taste-skill baru dicatat untuk Claude Code dan Muse. Host lain belum diverifikasi.
 - Apakah `gate.mjs` menerima alamat dev server belum diverifikasi.
