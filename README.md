@@ -2,7 +2,7 @@
 
 # arx-unslop
 
-> **Status: DRAFT v1.0.1 — revisi ask-gate (referensi dulu, tulis sendiri 3000 karakter). v1.0.0 sudah dirilis di GitHub (tag v1.0.0, Latest).**
+> **Status: v1.0.1 DIRILIS 27 Nov 2026 (tag v1.0.1, Latest) — revisi ask-gate: referensi dulu, tulis sendiri 3000 karakter.**
 
 ## Install
 

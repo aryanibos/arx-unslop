@@ -4,9 +4,9 @@
 
 Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill baru mulai dari v1.0.0.
 
-## v1.0.1 — DRAFT (27 Nov 2026)
+## v1.0.1 — DIRILIS (27 Nov 2026)
 
-Revisi ask-gate, atas arahan Arya ("kalo dia punya referensi kamu mintain dulu, kalo dia ga ada kamu kasih rekomendasi, buatkan juga pilihan yang bisa dia input sendiri"). Belum dirilis, belum dipush ke GitHub.
+Revisi ask-gate, atas arahan Arya ("kalo dia punya referensi kamu mintain dulu, kalo dia ga ada kamu kasih rekomendasi, buatkan juga pilihan yang bisa dia input sendiri"). Dirilis 27 Nov 2026 ~15:28 WIB (tag v1.0.1, Latest, commit 83861e1c). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
 
 ### Yang berubah
 
@@ -22,9 +22,9 @@ Revisi ask-gate, atas arahan Arya ("kalo dia punya referensi kamu mintain dulu, 
 
 **Tetap ditunda ke v1.0.2:** A29 (link utm Limora tanpa disclosure) dan sisa A15–A18, A22, A26–A28.
 
-## v1.0.0 — DRAFT (26 Nov 2026)
+## v1.0.0 — DIRILIS (26 Nov 2026)
 
-Draf pertama. Belum dirilis, belum dipush ke GitHub, belum bisa di-install.
+Draf pertama. Dirilis 26 Nov 2026 ~22:28 WIB (tag v1.0.0, commit af8322f6).
 
 ### Revisi 26 Nov 2026 (masih DRAFT v1.0.0) — perbaikan audit
 
