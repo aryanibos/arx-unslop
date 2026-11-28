@@ -71,6 +71,28 @@ A pick decides the kind of content, not the content. "FAQ" is not the questions,
 
 **Proof is never stood in.** Reviews, quotes, customer names, statistics and figures are either real or absent. A section that needs proof the run does not have is left out.
 
+## The scroll moment (landing pages and heroes)
+
+When the run is a landing page or a hero, the ask-gate asks one more thing besides
+the section content: what should scrolling *do* on this page, in one sentence?
+("Scrolling cranes the camera from the shopfront to the watch on the counter.")
+
+- Offer the pattern menu from `references/design-quality.md` as the options — a
+  frame-sequence film, a layered stage, a path that draws itself, a sideways reel,
+  a type move, a reveal, a looping video hero — plus "quiet page", which means no
+  scroll moment at all. A quiet page is a valid pick, not a failure to choose.
+- The user may also give their own reference for the moment (a URL, a video, a few
+  lines of text). The reference wins over the pattern menu, the same as for section
+  content.
+- Record the pick with the direction (step 3d): the sentence, the pattern, who
+  picked it. The direction stop is its correction point. The rebuild (step 6)
+  builds it with that pattern, and step 7 checks it at the scroll checkpoints.
+- If the user does not know and hands the choice over ("just pick something"), the
+  agent picks the pattern that fits the insight best, says which one and why, and
+  the direction stop is where the user corrects it. Silence is not a pick: the
+  question is restated once at the direction stop, and a page still without a
+  moment is built quiet.
+
 ## Skip and silence
 
 They are different, and they end differently.

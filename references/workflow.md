@@ -81,6 +81,7 @@ Write three or four directions. If you collected references, ground each directi
 - **Banner:** the scene in one sentence, with the side kept empty for the headline.
 - **Sample icon:** one object, described.
 - **Signature:** a tiny recurring detail that belongs to this business alone (steam curls over anything fresh, a ticket stub for each order).
+- **Scroll moment (landing pages and heroes only):** one sentence saying what scrolling does on this page ("scrolling cranes the camera from the shopfront to the watch on the counter"). If the user does not know it, ask for it in the ask-gate (3c) with the pattern menu in `references/design-quality.md`. A page that needs none of the patterns is a quiet page — say so, and do not force a scroll effect onto it.
 
 Make the directions genuinely different in mood. One safe, one crafted, one playful, and one that comes straight from the insight (the night shift).
 
@@ -199,6 +200,7 @@ Keep the product's features, content and section order. Change how it looks. If 
 - **Copy:** specific to the product and short, in the existing page's language. "Good morning, Léa. 142 orders today." beats "Welcome back! 👋". Follow design-taste-frontend's copy rules when it is installed: the h1 names the category, one hard fact on the first screen, buttons as a verb plus an object, no slop words, no invented proof.
 - **Data that tells one story:** the orders, the schedule and the deliveries refer to each other (Café Lumen's 40 croissants come out of the 6:00 batch).
 - **Layout:** when design-taste-frontend is installed, its layout rules apply — one section per screen, equal edges, the hero alone on the first screen, every visual rendering at 1440, 1024, 768 and 390, no caption under any image. When it is not installed, keep the same shape by hand and verify it with the manual checklist in `gates.md`.
+- **Design defaults and the scroll moment (landing pages and heroes):** build the agreed scroll moment with one pattern from `references/design-quality.md` (film, layered stage, drawn path, reel, type move, reveal, video hero), and follow its defaults wherever the direction and the installed taste-skill leave a value unset — tinted ground (ink, not black; paper, not white), one accent, the type and shape rules, the motion curves, one scroll loop, frames for scrubbing, downloaded media in two cuts. Never force a scroll effect onto a quiet section.
 
 ## Motion (optional — not a numbered step)
 
@@ -214,6 +216,7 @@ This sits between steps 6 and 7, and only on a yes. Ask before spending credits 
 **Look first.** Screenshot the whole new screen, put it beside the original and walk through your step 3a list. Fix whatever is still borrowed.
 
 - **Check renders:** a check render is one of these full-page screenshots with its walk-through. Keep it to three or fewer. Gate rounds and the taste-skill's pre-checks are counted separately (see Gate C in `gates.md`).
+- **Checkpoints for a landing page or hero.** In addition to the full-page shot, run the checkpoint verification in `references/design-quality.md`: screenshots at 0, 25, 50, 75 and 100% of the scroll on desktop and phone, plus the same stops with reduced motion on. A pinned stage that does not change between stops is stuck — fix it before anything else. Fix the blocking issues, then the three worst breaks from the design defaults, then shoot once more. A checkpoint shoot is one shoot plus its look-through, not one check render per stop.
 - **Fixes have a cost guard here too.** A fix in code is free: make it. A fix that needs a new or changed picture (a regeneration, an iterate, a paid fallback) is outside the confirmed plan and needs a yes first. In unattended mode, list it in the report instead.
 
 **Run the finish gate** from `gates.md`: design-taste-frontend's `gate.mjs` (Gate C) when it is installed and runnable for this input, otherwise the manual checklist (Gate D). Before arming Gate C, make the Stop-hook disclosure written there.

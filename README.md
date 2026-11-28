@@ -2,7 +2,7 @@
 
 # arx-unslop
 
-> **Status: v1.0.1 DIRILIS 27 Nov 2026 (tag v1.0.1, Latest) — revisi ask-gate: referensi dulu, tulis sendiri 3000 karakter.**
+> **Status: v1.1.0 DIRILIS 29 Nov 2026 (tag v1.1.0) — design-quality layer: scroll moment, defaults desain terukur, pola scroll, verifikasi checkpoint.**
 
 ## Install
 
@@ -23,7 +23,8 @@ Layar hasil AI kelihatan sama karena terbuat dari bagian pinjaman: ikon dari lib
 1. **Provider registry, bukan 1 MCP.** Setiap gambar digambar provider yang paling cocok, dengan fallback chain per aset. Kalau satu provider mati, kehabisan kredit, atau stylenya tidak cocok, kerja pindah ke provider berikutnya tanpa mengubah workflow.
 2. **Taste layer + finish gate.** Arah visual, layout, copy, dan verifikasi mengikuti `design-taste-frontend` (taste-skill) kalau skill itu terinstall. Hasilnya dicek di browser beneran, bukan dari baca kode.
 3. **Ask-gate, bukan keputusan diam-diam.** Kalau user — biasanya vibe coder — bingung isi section atau nama konten per section, skill berhenti dan bertanya. Ditanya dulu apakah user punya referensi sendiri (URL, screenshot, link Figma, atau teks); kalau tidak ada, baru rekomendasi dari komponen design system nyata di component.gallery, plus opsi "pilih sendiri" dan "tulis sendiri" (batas 3000 karakter per section, tidak pernah dipotong diam-diam). Referensi user menang atas component.gallery kalau keduanya bertentangan. Setelah user memilih, skill mengumpulkan isi aslinya dari produk atau dari user — isi tidak pernah dikarang. Skill bikin user tetap mikir, bukan nurut. Aturannya di `references/content-ask-gate.md`.
-4. **Tanpa eksekusi otomatis dari skill ini.** Skill ini tidak membawa Stop hook dan tidak ada script yang jalan sendiri. Helper hanya jalan kalau agent memanggilnya eksplisit, dengan nama, di transcript. Satu hal di luar skill ini tetap bisa jalan sendiri: `design-taste-frontend` yang terinstall punya Stop hook-nya sendiri — lihat Keamanan.
+4. **Design-quality layer untuk halaman scroll.** Untuk landing page atau hero, skill menamai satu scroll moment halaman itu dalam satu kalimat, memakai defaults desain terukur (ground tinted, satu aksen, type, shape, motion, scroll) dari `references/design-quality.md`, dan memverifikasi hasilnya di checkpoint sepanjang scroll di desktop dan HP — jadi rebuild dicek di tempat yang berubah, bukan cuma di atas. Defaults-nya diadaptasi dari Scrolltide AI Studio (MIT); library build-nya tidak ikut dibundel karena lisensinya melarang distribusi ulang sebagai template.
+5. **Tanpa eksekusi otomatis dari skill ini.** Skill ini tidak membawa Stop hook dan tidak ada script yang jalan sendiri. Helper hanya jalan kalau agent memanggilnya eksplisit, dengan nama, di transcript. Satu hal di luar skill ini tetap bisa jalan sendiri: `design-taste-frontend` yang terinstall punya Stop hook-nya sendiri — lihat Keamanan.
 
 Tentang component.gallery: menurut catatan 26 Nov 2026, situsnya memuat 60 komponen, 95 design system, dan 2.671 contoh. Angka ini bisa berubah kapan saja dan hanya dicatat di README ini, tidak di file skill.
 
@@ -36,7 +37,7 @@ Tentang component.gallery: menurut catatan 26 Nov 2026, situsnya memuat 60 kompo
 | P3 | Icon library (Lucide dkk.) | Glyph UI kecil, logo tool asli, ikon file | Gratis |
 | P4 | Fallback lokal (SVG/CSS) | Spot art sederhana, tanpa MCP sama sekali | Gratis |
 | P5 | Slot image-gen MCP/API | Provider gambar apa pun yang sudah user hubungkan | Tergantung provider |
-| P6 | Referensi: component.gallery (utama, gratis) + reference MCP opsional | Referensi desain nyata + rekomendasi pola komponen dan nama konten per section | Gratis (component.gallery) / opsional |
+| P6 | Referensi: component.gallery (utama, gratis) + reference MCP opsional + pola Scrolltide untuk kerja scroll | Referensi desain nyata + rekomendasi pola komponen dan nama konten per section; defaults desain + pola scroll + checkpoint | Gratis (component.gallery) / opsional |
 
 Detail tiap provider ada di `references/providers.md`.
 
@@ -50,7 +51,7 @@ atau "Pakai arx-unslop untuk landing page ini."
 
 Skill berhenti di enam titik dan menunggu user:
 
-1. content ask-gate, kalau isi atau nama konten per section belum jelas (referensi user dulu, rekomendasi dari component.gallery kalau tidak ada, lalu isi aslinya dikumpulkan);
+1. content ask-gate, kalau isi atau nama konten per section belum jelas (referensi user dulu, rekomendasi dari component.gallery kalau tidak ada, lalu isi aslinya dikumpulkan; untuk landing page/hero juga menanyakan scroll moment-nya);
 2. pilih arah visual;
 3. konfirmasi rencana aset + total biaya;
 4. setujui icon sheet dan hero sebelum sisanya digambar;

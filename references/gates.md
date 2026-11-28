@@ -119,7 +119,7 @@ Every line must hold. A line that does not hold is an open FAIL in the report. A
 - **One system:** one main and one secondary button style, one card style, one set of corner sizes, one look for links, one heading scale. Boxes are nested two deep at most. Text is easy to read against its background.
 - **No picture captions** that explain, apologise for or label a picture. Credits sit in one footer line. No placeholder text, sample note or example address is left on the page.
 - **Pointer and focus:** every button, link and clickable card visibly reacts to hover and to keyboard focus.
-- **Movement:** nothing moves just because the page scrolled, unless the user agreed to it in the Motion section. With reduced motion turned on, everything is still and nothing stays hidden.
+- **Movement:** nothing moves just because the page scrolled, unless the user agreed to it in the Motion section or as the page's scroll moment (step 3, `references/design-quality.md`). With reduced motion turned on, everything is still and nothing stays hidden.
 - **Keyboard and document:** every control has a name, every picture has alt text, form labels are visible, headings go down one level at a time, no tabindex above 0. If the page has a skip link, it is the first Tab stop. The page has a language and a title set.
 - **Words:** headings name things. Buttons are a verb plus an object. One fact is worded one way everywhere. No filler words, stock lines or leftovers from the old screen.
 - **Links and forms:** every link goes somewhere, forms send, and each error shows under its own field.
@@ -135,6 +135,33 @@ Every line must hold. A line that does not hold is an open FAIL in the report. A
 - **Sections:** each section is one or two screens tall, starts with its own heading, shows no neighbour's heading or picture inside its area, and is not half empty.
 - **Pictures:** each one shows something different from the product's day. None is used twice. No photograph of another business's room, product or people.
 - **Sharing:** the page has a description and share tags.
+
+### Scroll checkpoints (landing pages and heroes, in addition)
+
+Check the page down the whole scroll, not only at the top. Screenshots at 0, 25,
+50, 75 and 100% of the scroll, on desktop and on a phone, plus the same stops
+with reduced motion on. Every line below must hold; a line that does not hold is
+an open FAIL in the report.
+
+- **The moment is there:** the page shows the scroll moment agreed at step 3 — or
+  it is honestly a quiet page, with no scroll effect forced onto it.
+- **Nothing is stuck:** a pinned stage changes between stops. Identical neighbours
+  inside a pinned stage mean the stage is not pinning, the loop is not running, or
+  the frames did not load.
+- **Subject in frame:** on the phone shots especially, the portrait cut and the
+  focal point keep the subject visible.
+- **Readable everywhere:** every visible line can be read over film or layers, at
+  both widths. Nothing is clipped by the viewport or by the pinned box.
+- **Holds hold:** where copy or a card belongs to a beat, at least one checkpoint
+  catches it fully in.
+- **Clean handoff:** after a pinned section ends, no blank band, no seam, no jump
+  in colour.
+- **Reduced motion:** every block that should be visible is visible; nothing waits
+  on an entrance that never runs.
+- **Design defaults:** one accent only; a tinted ground, never pure `#000` or
+  `#fff`; actions are pills and cards sit at 28px; no rainbow glows, no
+  glassmorphism stacked on glassmorphism, no placeholder boxes where media
+  should be.
 
 ### App screen (dashboard, tool, phone screen), in addition
 

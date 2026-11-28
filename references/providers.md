@@ -163,6 +163,8 @@ Commands: `icons.mjs find <name>`, `icons.mjs fetch <ids> --out assets/icons`, `
 
 That is the recommendation material for the content ask-gate: what the thing is called, how it is built, and when to use it, across real design systems. Full rules: `content-ask-gate.md`.
 
+**What it gives — Scrolltide library (pattern reference only):** https://github.com/scrolltide/ai-studio-skill — a free skill for scroll-driven websites. Its house style was measured from 317 published builds, and its scroll patterns are the working shapes those builds use. The design defaults and the pattern menu in `references/design-quality.md` are adapted from it, in arx-unslop's own words. Its nine free library builds are **not** bundled here and must not be copied into a project as templates: their licence allows using them to build websites, but forbids redistributing them as templates, prompts, themes or kits. Read the skill's index and house style as a pattern reference, read-only. The full library (370+ builds) is behind a paid plan and its MCP; this skill does not connect to it.
+
 **What it gives — reference MCPs (optional):** real design references from Refero, Mobbin, Details, or a similar design-reference MCP: 4 to 8 real products in the same space and of the same kind of screen, plus 2 or 3 for each section that matters most. Show them as numbered links with one line each on what they do well, and let the user keep the ones they like. Search with purpose rather than many times — some tools have usage limits.
 
 **Cost and terms:** component.gallery is free. Whatever a reference MCP charges, if anything — say so before searching when the cost is known.
@@ -181,7 +183,7 @@ That is the recommendation material for the content ask-gate: what the thing is 
 | Empty states | P1 | P5 | P4 | keep existing, report as still generic |
 | Interface glyphs | P3 | P4 | — | plain text, report it |
 | Brand / tool logos | P3 | — | — | name in type, never a drawn look-alike |
-| Reference material | P6 (component.gallery first) | P6 reference MCPs | — | directions from the insight alone (never invented content) |
+| Reference material | P6 (component.gallery first; Scrolltide patterns for scroll work) | P6 reference MCPs | — | directions from the insight alone (never invented content) |
 
 In the plan, write the cost beside every hop of the chain ("P1 est. 4 credits → P5 0.04 USD → P4 free"). A hop to P3 or P4 is free and is announced. A hop to P1 or P5 costs money and needs a yes.
 

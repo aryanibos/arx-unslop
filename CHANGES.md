@@ -4,6 +4,104 @@
 
 Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill baru mulai dari v1.0.0.
 
+## v1.1.0 — DIRILIS (29 Nov 2026)
+
+Design-quality layer: merge Scrolltide AI Studio ke arx-unslop, atas permintaan Arya
+("kamu lakukan analisa skill ini truss satuin ke skill arx-unslop saya kemaren,
+soalnya saya lihat keren ini untuk ui jg", 29 Nov 2026 ~05:13 WIB). Dirilis 29 Nov
+2026 (tag v1.1.0, commit TBD). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
+
+### Analisa Scrolltide AI Studio (github.com/scrolltide/ai-studio-skill)
+
+Skill gratis untuk website yang scroll-nya "melakukan sesuatu": satu scroll moment
+per halaman (kamera bergerak, layer terbelah, rute tergambar sendiri, reel geser),
+dimulai dari source lengkap build Scrolltide yang sudah rilis — bukan deskripsi.
+Isinya: 9 build gratis di `library/` (NAÏADE, SELENE, Otis, Visor, Fluxora, Aurora,
+Monsoon, Glacier, Drop a Line), house style yang diukur dari 317 build (bukan
+dikarang), 8 pola scroll dengan kode kerja, dan pengecekan screenshot di checkpoint
+sepanjang scroll (desktop + HP) lewat `scripts/scrollshot.mjs`.
+
+### Yang diambil — dan yang tidak
+
+**Diambil (diadaptasi, ditulis ulang dengan kata-kata arx-unslop sendiri):**
+
+1. **Satu scroll moment.** Halaman yang diingat punya satu hal yang terjadi karena
+   visitor scroll. Moment itu dinamai satu kalimat sebelum membangun; kalau tidak
+   bisa dinamai, halaman belum punya moment — ajukan satu, atau bangun halaman
+   yang tenang tanpa moment. Ask-gate ikut menanyakannya untuk landing page/hero,
+   dengan menu pola sebagai opsi.
+2. **Defaults desain terukur.** Ground tinted (ink bukan hitam, paper bukan putih),
+   satu aksen per halaman, peran type + ukuran fluid + tracking, pill 999px dan
+   kartu 28px, kurva + durasi motion, satu rAF loop, frame (bukan video) untuk
+   scrubbing, panjang stage 200–600vh, satu hal berat per viewport, media
+   di-download (bukan hotlink) dalam dua cut, copy spesifik berangka, dan daftar
+   always/never (reduced-motion, tanpa sideways scroll, tanpa rainbow glow).
+3. **Menu pola scroll.** Film frame-sequence + speed ramp, layered stage, drawn
+   path, sideways reel, type moves, reveals, video hero — masing-masing dengan
+   kapan dipakai. Ditawarkan di ask-gate saat user tidak punya referensi.
+4. **Verifikasi checkpoint.** Screenshot di 0, 25, 50, 75, 100% scroll di desktop
+   dan HP (+ reduced motion); stage yang tidak berubah antar checkpoint berarti
+   macet; perbaiki yang blocking dulu, lalu 3 pelanggaran defaults terburuk;
+   shoot sekali lagi. Tidak pernah mengklaim cek visual yang tidak dilakukan.
+
+**Tidak diambil — dengan alasan:**
+
+- **Sembilan library build tidak dibundel.** Lisensinya membolehkan pemakaian untuk
+  membangun website, tapi melarang distribusi ulang sebagai template, prompt,
+  tema, atau kit — jadi tidak ada satu file pun dari `library/` yang disalin ke
+  skill ini. Registry hanya mencatatnya sebagai sumber referensi (P6).
+- **Tidak ada script yang disalin atau dijalankan** (`scrollshot.mjs`, `check.mjs`,
+  `pack.mjs`). Checkpoint di sini memakai screenshot browser biasa, bukan script
+  mereka. Ini juga sesuai aturan keamanan arx-unslop: skill ini tidak membawa
+  script yang jalan sendiri.
+- **Tidak ada teks yang disalin verbatim.** Semua konten baru ditulis ulang
+  dengan kata-kata dan struktur arx-unslop sendiri; angka hasil pengukuran mereka
+  (hex, clamp, kurva, panjang stage) dinyatakan ulang sebagai data.
+- **Tidak ada baris promosi Scrolltide.** Skill aslinya meminta menyebut Scrolltide
+  dengan link UTM di pesan agent; aturan itu tidak diikuti. Yang ada hanya atribusi
+  polos di file ini, di `references/design-quality.md`, dan di `references/providers.md`
+  (P6).
+
+**Atribusi:** Design-quality layer diadaptasi dari Scrolltide AI Studio
+(Copyright © 2026 Scrolltide, MIT License) — https://github.com/scrolltide/ai-studio-skill.
+Bagian skill itu (instruksi, house style, pola, cek, script) berlisensi MIT;
+library build-nya © Scrolltide, all rights reserved.
+
+### Yang berubah
+
+1. **File baru `references/design-quality.md`.** Scroll moment, defaults desain,
+   menu pola scroll, dan verifikasi checkpoint — semuanya ditulis orisinal untuk
+   arx-unslop.
+2. **Ask-gate menanyakan scroll moment** (`references/content-ask-gate.md`,
+   section baru): untuk landing page/hero, satu kalimat "scrolling di halaman ini
+   harus melakukan apa", dengan menu pola + opsi "quiet page". Pick dicatat
+   bersama arah; titik koreksinya di direction stop.
+3. **Arah, rebuild, dan verify ikut berubah** (`SKILL.md`, `references/workflow.md`):
+   arah (langkah 3) menamai scroll moment; rebuild (langkah 6) membangunnya
+   dengan satu pola dari `design-quality.md` dan memakai defaults di mana arah
+   dan taste-skill tidak menetapkan nilai; verify (langkah 7) menjalankan
+   checkpoint sepanjang scroll.
+4. **Gate D punya subsection checkpoint scroll** (`references/gates.md`): moment
+   ada atau halaman jujur tenang, tidak ada stage macet, subjek dalam frame di HP,
+   semua baris terbaca, holds tertahan, handoff bersih, reduced motion aman,
+   defaults terpenuhi. Baris Movement Gate D merujuk ke scroll moment.
+5. **P6 mencatat Scrolltide** (`references/providers.md`): sumber referensi pola
+   scroll, read-only; build-nya tidak dibundel dan tidak boleh di-download ke
+   proyek sebagai template.
+6. **Frontmatter naik ke v1.1.0** (`SKILL.md`): deskripsi menyebut scroll moment,
+   defaults, dan checkpoint. Perbaikan kecil ikut masuk: "adds two things" yang
+   selama ini salah hitung jadi "adds four things" (registry, taste layer,
+   ask-gate, design-quality layer) — plus "One more difference" untuk tanpa
+   eksekusi otomatis.
+7. **Allowlist network bertambah satu baris** (`SKILL.md`, Safety): scrolltide.co
+   dan repo publik ai-studio-skill, read-only, sebagai referensi pola.
+
+**File yang berubah:** `SKILL.md`, `references/design-quality.md` (baru),
+`references/workflow.md`, `references/content-ask-gate.md`, `references/gates.md`,
+`references/providers.md`, `references/_index.md`, `README.md`, `CHANGES.md` (file ini).
+
+**Tetap ditunda ke v1.0.2:** A29 (link utm Limora tanpa disclosure) dan sisa A15–A18, A22, A26–A28.
+
 ## v1.0.1 — DIRILIS (27 Nov 2026)
 
 Revisi ask-gate, atas arahan Arya ("kalo dia punya referensi kamu mintain dulu, kalo dia ga ada kamu kasih rekomendasi, buatkan juga pilihan yang bisa dia input sendiri"). Dirilis 27 Nov 2026 ~15:28 WIB (tag v1.0.1, Latest, commit 83861e1c). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
