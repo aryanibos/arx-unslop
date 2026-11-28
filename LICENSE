@@ -1,6 +1,27 @@
+Copyright © 2026 Arya Isnaidi. All Rights Reserved.
+
+arx-unslop — including its skill instructions, references, workflow, gates,
+and documentation — is the exclusive property of Arya Isnaidi.
+
+You may install and use this skill for your own work. You may not copy,
+reproduce, redistribute, modify, adapt, rewrite, relicense, sell, or
+sublicense this skill or any substantial part of it — in whole or in part,
+in its original form or rewritten in other words, by a person or by an
+AI system — without prior written permission from Arya Isnaidi.
+
+Versions 1.0.0, 1.0.1 and 1.1.0 were released under the MIT License and
+remain under that licence. This proprietary licence applies to version
+1.1.1 and later.
+
+---
+
+Portions of this skill adapted from Scrolltide AI Studio remain under
+their original MIT License (Copyright © 2026 Scrolltide), reproduced
+below. Nothing in this licence changes the MIT terms on those portions.
+
 MIT License
 
-Copyright (c) 2026 Arya Isnaidi
+Copyright (c) 2026 Scrolltide
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

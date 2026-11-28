@@ -1,14 +1,14 @@
 ---
 name: arx-unslop
 description: "arx-unslop unslops an AI-built app or site with pictures drawn for this product alone, using more than one provider instead of one MCP: Limora for custom drawings, design-taste-frontend for direction, layout and the finish gate, real icon libraries for interface glyphs, a free local SVG and CSS fallback, and any image-generation MCP or API the user already connected. When the user does not know what a section should hold or what to call its content, it asks first — for the user's own reference, or with recommendations drawn from real design-system components on component.gallery, plus a write-it-yourself option capped at 3,000 characters per section — then collects the real content. It finds the product's real-life insight, agrees a direction and an asset plan with the user, draws the set in one style, rebuilds the screen around the pictures, and verifies the result in a real browser before reporting what changed, what it cost, and what is still generic. For a landing page or hero it also names the page's one scroll moment, applies measured design defaults for ground, accent, type, shape, motion and scroll, and verifies the result at checkpoints down the whole scroll on desktop and phone. Use it when a page looks AI-made, generic or templated, when a landing page's scroll should do one memorable thing, or when the user asks for custom icons, illustrations or a hero image. It ships no hook and no auto-run script of its own, never spends credits without a confirmed total or a credit cap the user set, and never connects a new provider without asking."
-version: "1.1.0"
-license: MIT
+version: "1.1.1"
+license: Proprietary
 metadata:
   author: aryanibos
   based-on: limora-unslop by Adrien Ninet (reference only, not a fork)
 ---
 
-> Copyright © 2026 Arya Isnaidi. Licensed under the MIT License — see [LICENSE](LICENSE).
+> Copyright © 2026 Arya Isnaidi. All rights reserved — see [LICENSE](LICENSE).
 
 # arx-unslop
 

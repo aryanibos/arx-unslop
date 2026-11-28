@@ -1,8 +1,40 @@
-> Hak cipta © 2026 Arya Isnaidi. Berlisensi MIT — lihat [LICENSE](LICENSE).
+> Hak cipta © 2026 Arya Isnaidi. Semua hak dilindungi — lihat [LICENSE](LICENSE).
 
 # CHANGES — arx-unslop
 
 Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill baru mulai dari v1.0.0.
+
+## v1.1.1 — DIRILIS (29 Nov 2026)
+
+Perubahan lisensi, atas permintaan Arya (29 Nov 2026 ~05:23 WIB): skill ini tidak
+boleh di-reverse atau ditulis ulang orang lain tanpa persetujuan — jadi lisensinya
+diganti dari MIT ke proprietary (all rights reserved). Dirilis 29 Nov 2026
+(tag v1.1.1, commit TBD). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
+
+### Yang berubah
+
+1. **LICENSE jadi proprietary.** Install dan pakai sendiri boleh. Menyalin,
+   mendistribusi ulang, memodifikasi, mengadaptasi, menulis ulang — oleh orang
+   maupun oleh AI — tanpa izin tertulis Arya dilarang.
+2. **Baris copyright di semua file skill** (9 file) berubah dari "Licensed under
+   the MIT License" menjadi "All rights reserved".
+3. **Frontmatter `SKILL.md`:** `license: MIT` menjadi `license: Proprietary`,
+   versi menjadi 1.1.1.
+4. **Tidak ada perubahan fitur.** Workflow, ask-gate, gates, dan design-quality
+   layer sama seperti v1.1.0.
+
+### Yang tidak berubah — dan kenapa
+
+- **v1.0.0, v1.0.1, dan v1.1.0 tetap MIT.** Lisensi tidak berlaku surut: versi
+  yang sudah rilis di bawah MIT tetap boleh dipakai orang sesuai MIT. Yang
+  berubah hanya versi 1.1.1 ke atas.
+- **Bagian yang diadaptasi dari Scrolltide tetap MIT.** Materi Scrolltide AI
+  Studio (Copyright © 2026 Scrolltide) tetap di bawah MIT aslinya — teks
+  lengkapnya ada di LICENSE. Yang proprietary adalah karya Arya sendiri.
+- **Repo tetap publik.** Install via `npx skills add` dan listing skills.sh
+  tetap jalan. Perlindungan di sini legal, bukan teknis: tidak ada mekanisme
+  yang menghentikan program orang lain — yang ada adalah pelanggaran hak cipta
+  yang bisa di-takedown (DMCA) kalau ada yang menyalin tanpa izin.
 
 ## v1.1.0 — DIRILIS (29 Nov 2026)
 

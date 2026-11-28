@@ -1,8 +1,8 @@
-> Hak cipta © 2026 Arya Isnaidi. Berlisensi MIT — lihat [LICENSE](LICENSE).
+> Hak cipta © 2026 Arya Isnaidi. Semua hak dilindungi — lihat [LICENSE](LICENSE).
 
 # arx-unslop
 
-> **Status: v1.1.0 DIRILIS 29 Nov 2026 (tag v1.1.0) — design-quality layer: scroll moment, defaults desain terukur, pola scroll, verifikasi checkpoint.**
+> **Status: v1.1.1 DIRILIS 29 Nov 2026 (tag v1.1.1) — lisensi jadi proprietary (all rights reserved).**
 
 ## Install
 
@@ -99,4 +99,4 @@ arx-unslop-draft/
 
 ## Lisensi
 
-MIT. Referensi: limora-unslop oleh Adrien Ninet (MIT) — dipakai sebagai referensi saja, bukan fork; tidak ada file, script, atau template dari repo tersebut yang disalin ke sini.
+Proprietary — Copyright © 2026 Arya Isnaidi, all rights reserved. Install dan pakai sendiri boleh; menyalin, mendistribusi ulang, memodifikasi, mengadaptasi, atau menulis ulang — oleh orang maupun AI — tanpa izin tertulis dilarang. Versi 1.0.0–1.1.0 tetap MIT. Bagian yang diadaptasi dari Scrolltide AI Studio tetap di bawah MIT (Copyright © 2026 Scrolltide). Referensi: limora-unslop oleh Adrien Ninet (MIT) — dipakai sebagai referensi saja, bukan fork; tidak ada file, script, atau template dari repo tersebut yang disalin ke sini.

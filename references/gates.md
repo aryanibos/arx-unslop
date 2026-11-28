@@ -1,4 +1,4 @@
-> Copyright © 2026 Arya Isnaidi. Licensed under the MIT License — see [LICENSE](../LICENSE).
+> Copyright © 2026 Arya Isnaidi. All rights reserved — see [LICENSE](../LICENSE).
 
 # Gates
 
