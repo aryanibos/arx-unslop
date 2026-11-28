@@ -9,7 +9,7 @@ Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill ba
 Design-quality layer: merge Scrolltide AI Studio ke arx-unslop, atas permintaan Arya
 ("kamu lakukan analisa skill ini truss satuin ke skill arx-unslop saya kemaren,
 soalnya saya lihat keren ini untuk ui jg", 29 Nov 2026 ~05:13 WIB). Dirilis 29 Nov
-2026 (tag v1.1.0, commit TBD). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
+2026 (tag v1.1.0, commit 9ca0f8b81ab4c97bcd867f3ea4b9ae4e2b107f3b). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
 
 ### Analisa Scrolltide AI Studio (github.com/scrolltide/ai-studio-skill)
 
