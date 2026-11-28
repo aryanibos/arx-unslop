@@ -36,6 +36,10 @@ diganti dari MIT ke proprietary (all rights reserved). Dirilis 29 Nov 2026
   yang menghentikan program orang lain — yang ada adalah pelanggaran hak cipta
   yang bisa di-takedown (DMCA) kalau ada yang menyalin tanpa izin.
 
+Catatan 29 Nov 2026 ~05:30 WIB: README didesain ulang (logo `assets/logo.png`
++ struktur ala README profesional: pitch, badge, cara pakai) — perubahan
+dokumentasi saja, bukan rilis baru; versi skill tetap 1.1.1.
+
 ## v1.1.0 — DIRILIS (29 Nov 2026)
 
 Design-quality layer: merge Scrolltide AI Studio ke arx-unslop, atas permintaan Arya
