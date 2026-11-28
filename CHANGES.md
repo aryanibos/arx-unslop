@@ -9,7 +9,7 @@ Riwayat versi dalam Bahasa Indonesia. Versi mengikuti aturan ARX: semua skill ba
 Perubahan lisensi, atas permintaan Arya (29 Nov 2026 ~05:23 WIB): skill ini tidak
 boleh di-reverse atau ditulis ulang orang lain tanpa persetujuan — jadi lisensinya
 diganti dari MIT ke proprietary (all rights reserved). Dirilis 29 Nov 2026
-(tag v1.1.1, commit TBD). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
+(tag v1.1.1, commit d3ae039b4023406a7055a09e64102ada7ef8b9b1). Bisa di-install: `npx skills add aryanibos/arx-unslop`.
 
 ### Yang berubah
 
